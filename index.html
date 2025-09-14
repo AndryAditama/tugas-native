@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Form Login</title>
+   <style>
+      /* Style dasar halaman agar form berada di tengah */
+      body {
+         margin: 0;
+         /*menghilangkan margin default*/
+         padding: 0;
+         /*menghilangkan padding default*/
+         font-family: Comic Sans MS, sans-serif;
+         /*mengatur jenis font*/
+         height: 100vh;
+         /*mengatur tinggi viewport*/
+         display: flex;
+         /*menggunakan flexbox agar tampilan responsif*/
+         justify-content: center;
+         /*mengatur posisi horizontal di tengah*/
+         align-items: center;
+         /*mengatur posisi vertikal di tengah*/
+         background-image: url('bg.jpg');
+         /* Ganti dengan gambar latar belakang yang diinginkan */
+         background-size: cover;
+         /*mengatur ukuran gambar agar menutupi seluruh latar*/
+      }
+
+      /* Memberikan style pada Kotak form login */
+      .login-container {
+         background: #fff;
+         /*mengatur warna latar belakang form*/
+         padding: 30px;
+         /*mengatur jarak dalam form*/
+         border-radius: 12px;
+         /*mengatur sudut form*/
+         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+         /*memberikan efek bayangan*/
+         width: 300px;
+         /*mengatur lebar form*/
+      }
+
+      /* Judul form login */
+      .login-container h2 {
+         text-align: center;
+         /* mengatur posisi teks di tengah */
+         margin-bottom: 30px;
+         /*mengatur jarak bawah teks*/
+         color: #2d3436;
+         /*mengatur warna teks*/
+      }
+
+      /* Style Label untuk textbox */
+      label {
+         font-size: 14px;
+         font-weight: bold;
+         color: #2d3436;
+         display: block;
+         /* mengatur label menjadi blok atau sejajar ke bawah*/
+         margin-top: 10px;
+         margin-bottom: 5px;
+      }
+
+      /* Style Input username/email dan password */
+      .login-container input[type="text"],
+      .login-container input[type="password"] {
+         width: 100%;
+         padding: 10px;
+         margin-bottom: 15px;
+         border: 1px solid #ccc;
+         border-radius: 6px;
+         box-sizing: border-box;
+      }
+
+      /* Style Group tombol */
+      .btn-group {
+         margin-top: 15px;
+         /* Mengatur jarak atas grup tombol */
+         display: flex;
+         flex-direction: column;
+         /* Mengatur arah flex menjadi kolom atau vertikal  */
+         gap: 10px;
+         /* Mengatur jarak antar tombol */
+      }
+
+      /* Style umum tombol */
+      .btn {
+         width: 100%;
+         padding: 10px;
+         border: none;
+         /* menghilangkan garis tepi */
+         border-radius: 6px;
+         cursor: pointer;
+         /* mengubah kursor saat hover */
+         font-weight: bold;
+         /* mengatur ketebalan font */
+      }
+
+      /* Tombol login */
+      .btn-login {
+         background-color: #0984e3;
+         /* warna latar belakang */
+         color: white;
+         /* warna teks */
+      }
+
+      .btn-login:hover {
+         background-color: #74b9ff;
+         /* mengatur warna tombol ketika kursor berada di atasnya */
+      }
+
+      /* Tombol cancel */
+      .btn-cancel {
+         background-color: #d63031;
+         color: white;
+      }
+
+      .btn-cancel:hover {
+         background-color: #ff7675;
+      }
+   </style>
+</head>
+
+<body>
+   <!-- Kontainer form login -->
+   <div class="login-container">
+      <h2>Login</h2>
+      <form id="loginForm">
+         <!-- Input username/email wajib diisi -->
+         <label for="username">Username atau Email</label>
+         <input type="text" id="username" placeholder="Masukkan Username atau Email" required>
+
+         <!-- Input password wajib diisi -->
+         <label for="password">Password</label>
+         <input type="password" id="password" placeholder="Masukkan Password" required>
+
+         <!-- Tombol login dan cancel -->
+         <div class="btn-group">
+            <button type="submit" class="btn btn-login">Login</button>
+            <button type="button" class="btn btn-cancel" onclick="clearForm()">Cancel</button>
+         </div>
+      </form>
+   </div>
+
+   <script>
+      const form = document.getElementById('loginForm');
+
+      // Event saat form disubmit
+      // ketika tombol login ditekan maka kode berikut akan dijalankan
+      form.addEventListener('submit', function (e) {
+         e.preventDefault(); // mencegah reload halaman
+         window.location.href = "biodata.html"; // pindah ke halaman biodata.html
+      });
+
+      // Fungsi tombol Cancel untuk menghapus isi form
+      // ketika tombol cancel ditekan maka kode berikut akan dijalankan
+      function clearForm() {
+         document.getElementById('username').value = "";
+         document.getElementById('password').value = "";
+      }
+   </script>
+</body>
+
+</html>

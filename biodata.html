@@ -1,0 +1,305 @@
+<!DOCTYPE html> <!-- Deklarasi tipe dokumen HTML5 -->
+<html lang="id"> <!-- Bahasa dokumen diset ke Indonesia -->
+
+<head>
+   <meta charset="UTF-8"> <!-- Set encoding karakter UTF-8 -->
+   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsif di semua perangkat -->
+   <title>Biodata</title> <!-- Judul halaman -->
+   <style>
+      body {
+         margin: 0;
+         /* Hilangkan margin default */
+         padding: 0;
+         /* Hilangkan padding default */
+         font-family: Comic Sans MS, sans-serif;
+         /* Gunakan font Comic Sans */
+         background-image: url('bg.jpg');
+         /* Background berupa gambar */
+         background-size: cover;
+         /* Gambar memenuhi layar */
+         background-position: center;
+         /* Posisikan gambar di tengah */
+         display: flex;
+         /* Flexbox untuk tata letak */
+         justify-content: center;
+         /* Posisi horizontal ke tengah */
+         align-items: center;
+         /* Posisi vertikal ke tengah */
+         min-height: 100vh;
+         /* Tinggi minimal 1 layar penuh */
+      }
+
+      .container {
+         background: #fff;
+         /* Warna putih untuk kontainer */
+         margin: 50px auto;
+         /* Margin atas bawah 50px, horizontal otomatis */
+         padding: 30px;
+         /* Jarak isi ke tepi */
+         border-radius: 12px;
+         /* Sudut membulat */
+         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+         /* Bayangan */
+         width: 600px;
+         /* Lebar kotak utama */
+      }
+
+      h2 {
+         text-align: center;
+         /* Judul di tengah */
+         color: #2d3436;
+         /* Warna teks abu gelap */
+         margin-bottom: 20px;
+         /* Jarak bawah judul */
+      }
+
+      .section-container {
+         background: #f9f9f9;
+         /* Warna latar abu muda */
+         border: 1px solid #ddd;
+         /* Garis abu tipis */
+         padding: 15px;
+         /* Ruang isi */
+         border-radius: 8px;
+         /* Sudut membulat */
+         margin-bottom: 20px;
+         /* Jarak antar section */
+      }
+
+      .section-container h3 {
+         margin-top: 0;
+         margin-bottom: 10px;
+         font-size: 16px;
+         /* Ukuran teks judul section */
+         text-align: center;
+         color: #2d3436;
+      }
+
+      .photo-section {
+         text-align: center;
+         /* Posisikan isi ke tengah */
+      }
+
+      .photo-section img {
+         width: 120px;
+         /* Lebar foto */
+         height: 120px;
+         /* Tinggi foto */
+         border-radius: 50%;
+         /* Bentuk lingkaran */
+         object-fit: cover;
+         /* Foto tetap proporsional */
+         border: 3px solid #0984e3;
+         /* Garis biru */
+      }
+
+      label {
+         font-size: 14px;
+         font-weight: bold;
+         /* Teks label tebal */
+         display: block;
+         /* Setiap label dalam baris sendiri */
+         margin-top: 8px;
+      }
+
+      input {
+         width: 100%;
+         /* Lebar penuh */
+         padding: 8px;
+         margin-top: 4px;
+         margin-bottom: 10px;
+         border: 1px solid #ccc;
+         /* Garis input */
+         border-radius: 6px;
+         /* Sudut membulat */
+         box-sizing: border-box;
+         /* Padding termasuk ke ukuran total */
+      }
+
+      .btn-group {
+         display: flex;
+         /* Tombol sejajar */
+         justify-content: space-between;
+         margin-top: 20px;
+      }
+
+      .btn {
+         flex: 1;
+         /* Bagi rata lebar tombol */
+         margin: 0 5px;
+         padding: 10px;
+         border: none;
+         border-radius: 6px;
+         font-weight: bold;
+         cursor: pointer;
+         /* Ubah kursor saat hover */
+      }
+
+      /* Warna masing-masing tombol */
+      .btn-save {
+         background: #00b894;
+         color: #fff;
+      }
+
+      .btn-edit {
+         background: #0984e3;
+         color: #fff;
+      }
+
+      .btn-clear {
+         background: #d63031;
+         color: #fff;
+      }
+
+      .btn-logout {
+         background: #636e72;
+         color: #fff;
+      }
+
+      .btn:hover {
+         opacity: 0.9;
+         /* Efek saat hover */
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container"> <!-- Kotak utama -->
+      <h2>Biodata</h2> <!-- Judul halaman -->
+      <form id="biodataForm"> <!-- Form utama -->
+         <!-- Section 1: Foto -->
+         <div class="section-container photo-section">
+            <img src="foto.png" alt="Foto Profil"> <!-- Foto profil -->
+         </div>
+
+         <!-- Section 2: Biodata Diri -->
+         <div class="section-container">
+            <h3>Biodata Diri</h3>
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan Nama Lengkap" readonly>
+
+            <label for="ttl">Tempat, Tanggal Lahir</label>
+            <input type="text" id="ttl" placeholder="Contoh: Sumenep, 1 Januari 2000" readonly>
+
+            <label for="alamat">Alamat</label>
+            <input type="text" id="alamat" placeholder="Masukkan Alamat Lengkap" readonly>
+
+            <label for="jk">Jenis Kelamin</label>
+            <input type="text" id="jk" placeholder="Laki-laki / Perempuan" readonly>
+
+            <label for="agama">Agama</label>
+            <input type="text" id="agama" placeholder="Masukkan Agama" readonly>
+
+            <label for="prodi">Program Keahlian</label>
+            <input type="text" id="prodi" placeholder="Contoh: Rekayasa Perangkat Lunak" readonly>
+
+            <label for="jarak">Jarak Rumah ke Sekolah</label>
+            <input type="text" id="jarak" placeholder="Contoh: 5 km" readonly>
+         </div>
+
+         <!-- Section 3: Biodata Ayah -->
+         <div class="section-container">
+            <h3>Biodata Ayah</h3>
+            <label for="ayah_nama">Nama Ayah</label>
+            <input type="text" id="ayah_nama" placeholder="Masukkan Nama Ayah" readonly>
+
+            <label for="ayah_tahun">Tahun Lahir</label>
+            <input type="text" id="ayah_tahun" placeholder="Contoh: 1975" readonly>
+
+            <label for="ayah_alamat">Alamat</label>
+            <input type="text" id="ayah_alamat" placeholder="Masukkan Alamat Ayah" readonly>
+
+            <label for="ayah_pekerjaan">Pekerjaan</label>
+            <input type="text" id="ayah_pekerjaan" placeholder="Masukkan Pekerjaan Ayah" readonly>
+
+            <label for="ayah_penghasilan">Penghasilan</label>
+            <input type="text" id="ayah_penghasilan" placeholder="Contoh: Rp 3.000.000" readonly>
+         </div>
+
+         <!-- Section 4: Biodata Ibu -->
+         <div class="section-container">
+            <h3>Biodata Ibu</h3>
+            <label for="ibu_nama">Nama Ibu</label>
+            <input type="text" id="ibu_nama" placeholder="Masukkan Nama Ibu" readonly>
+
+            <label for="ibu_tahun">Tahun Lahir</label>
+            <input type="text" id="ibu_tahun" placeholder="Contoh: 1980" readonly>
+
+            <label for="ibu_alamat">Alamat</label>
+            <input type="text" id="ibu_alamat" placeholder="Masukkan Alamat Ibu" readonly>
+
+            <label for="ibu_pekerjaan">Pekerjaan</label>
+            <input type="text" id="ibu_pekerjaan" placeholder="Masukkan Pekerjaan Ibu" readonly>
+
+            <label for="ibu_penghasilan">Penghasilan</label>
+            <input type="text" id="ibu_penghasilan" placeholder="Contoh: Rp 2.500.000" readonly>
+         </div>
+
+         <!-- Tombol aksi -->
+         <div class="btn-group">
+            <button type="button" class="btn btn-save" onclick="saveData()">Save</button>
+            <button type="button" class="btn btn-edit" onclick="enableEdit()">Edit</button>
+            <button type="button" class="btn btn-clear" onclick="clearData()">Clear</button>
+            <button type="button" class="btn btn-logout" onclick="logout()">Logout</button>
+         </div>
+      </form>
+   </div>
+
+   <script>
+      const inputs = document.querySelectorAll("input"); // Ambil semua input textbox
+
+      // Saat halaman pertama kali dimuat
+      window.onload = () => {
+         loadData(); // Ambil data dari localStorage jika ada
+         setReadOnly(true); // Set semua input jadi readonly
+      };
+
+      // Fungsi set input jadi readonly atau editable
+      function setReadOnly(state) {
+         inputs.forEach(input => input.readOnly = state);
+      }
+
+      // Simpan data ke localStorage
+      function saveData() {
+         const data = {}; // Objek penampung data
+         inputs.forEach(input => {
+            data[input.id] = input.value; // Simpan tiap nilai berdasarkan id input
+         });
+         localStorage.setItem("biodata", JSON.stringify(data)); // Simpan ke localStorage
+         alert("Data berhasil disimpan!");
+         setReadOnly(true); // Setelah save, set readonly lagi
+      }
+
+      // Ambil data dari localStorage
+      function loadData() {
+         const stored = localStorage.getItem("biodata"); // Ambil data dari localStorage
+         if (stored) {
+            const data = JSON.parse(stored); // Parse string ke objek
+            inputs.forEach(input => {
+               if (data[input.id]) input.value = data[input.id]; // Isi input sesuai data
+            });
+         }
+      }
+
+      // Aktifkan form agar bisa diedit
+      function enableEdit() {
+         setReadOnly(false);
+         document.getElementById("nama").focus(); // Fokus ke input nama
+      }
+
+      // Hapus data dari form & localStorage
+      function clearData() {
+         inputs.forEach(input => input.value = ""); // Kosongkan semua input
+         localStorage.removeItem("biodata"); // Hapus data di localStorage
+         setReadOnly(true); // Set readonly lagi
+         alert("Data telah dihapus!");
+      }
+
+      // Logout kembali ke index.html
+      function logout() {
+         window.location.href = "index.html"; // Redirect ke halaman index
+      }
+   </script>
+</body>
+
+</html>
